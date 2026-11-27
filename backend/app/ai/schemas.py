@@ -135,7 +135,7 @@ class DimensionScore(BaseModel):
     reason: str = ""
 
     @model_validator(mode="after")
-    def _check(self) -> "DimensionScore":
+    def _check(self) -> DimensionScore:
         if self.status == "assessed":
             if self.score is None or not (0 <= self.score <= 5):
                 raise ValueError("assessed 维度评分必须为 0~5 的整数")
@@ -162,7 +162,7 @@ class EvaluationOut(BaseModel):
     next_practice_suggestion: str = ""
 
     @model_validator(mode="after")
-    def _fill_dimensions(self) -> "EvaluationOut":
+    def _fill_dimensions(self) -> EvaluationOut:
         for key in DIMENSION_KEYS:
             if key not in self.dimensions:
                 self.dimensions[key] = DimensionScore(status="not_assessed", score=None)

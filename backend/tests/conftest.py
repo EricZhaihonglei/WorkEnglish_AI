@@ -18,7 +18,6 @@ os.environ["BACKEND_CORS_ORIGINS"] = "http://testclient"
 os.environ["MAX_UPLOADS_PER_DAY"] = "50"
 os.environ["LOG_LEVEL"] = "WARNING"
 
-import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 

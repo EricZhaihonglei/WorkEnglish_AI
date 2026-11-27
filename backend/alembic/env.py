@@ -3,17 +3,18 @@ from __future__ import annotations
 
 from logging.config import fileConfig
 
+from sqlalchemy import engine_from_config, pool
+
 from alembic import context
-from sqlalchemy import pool, engine_from_config
 
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-from app.core.config import get_settings  # noqa: E402
-from app.db.base import Base  # noqa: E402
-import app.models  # noqa: F401,E402 注册模型
+import app.models  # noqa: F401 注册模型
+from app.core.config import get_settings
+from app.db.base import Base
 
 target_metadata = Base.metadata
 

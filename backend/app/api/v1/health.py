@@ -1,9 +1,8 @@
 """健康检查：DB / 存储 / LLM 配置状态（不泄露密钥）。"""
 from __future__ import annotations
 
-from sqlalchemy import text
-
 from fastapi import APIRouter, Depends
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings

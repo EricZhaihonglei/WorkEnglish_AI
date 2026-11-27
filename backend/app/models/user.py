@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime
 from typing import Optional
 
-from sqlalchemy import DateTime, ForeignKey, String, Text, Boolean, Integer
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, JSONType, TimestampMixin, new_uuid, utcnow
@@ -21,10 +21,10 @@ class User(Base, TimestampMixin):
     status: Mapped[str] = mapped_column(String(20), default="active")  # active | disabled
     email_verified_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    profile: Mapped[Optional["UserProfile"]] = relationship(
+    profile: Mapped[Optional[UserProfile]] = relationship(
         back_populates="user", uselist=False, cascade="all, delete-orphan"
     )
-    refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
+    refresh_tokens: Mapped[list[RefreshToken]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 

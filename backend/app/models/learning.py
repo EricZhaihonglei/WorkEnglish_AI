@@ -31,7 +31,7 @@ class LearningPlan(Base, TimestampMixin):
     generation_config: Mapped[Optional[dict]] = mapped_column(JSONType, nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="active")  # active/completed/archived
 
-    lessons: Mapped[list["Lesson"]] = relationship(
+    lessons: Mapped[list[Lesson]] = relationship(
         back_populates="plan", cascade="all, delete-orphan", order_by="Lesson.order_index"
     )
     documents = relationship("Document", secondary=learning_plan_documents, viewonly=True)
@@ -61,7 +61,7 @@ class Lesson(Base, TimestampMixin):
     status: Mapped[str] = mapped_column(String(20), default="not_started")  # not_started/in_progress/completed
 
     plan: Mapped[LearningPlan] = relationship(back_populates="lessons")
-    exercises: Mapped[list["Exercise"]] = relationship(
+    exercises: Mapped[list[Exercise]] = relationship(
         back_populates="lesson", cascade="all, delete-orphan", order_by="Exercise.order_index"
     )
 

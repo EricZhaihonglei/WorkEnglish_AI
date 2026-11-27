@@ -8,7 +8,7 @@ from typing import Optional
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, JSONType, TimestampMixin, new_uuid, utcnow
+from app.db.base import Base, JSONType, new_uuid, utcnow
 
 
 class PracticeRecord(Base):

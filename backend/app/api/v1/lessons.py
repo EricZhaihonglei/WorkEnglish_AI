@@ -5,8 +5,8 @@ import uuid
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import select
-from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.api.deps import get_current_user
 from app.core.errors import envelope, not_found
@@ -46,7 +46,7 @@ async def patch_lesson(
     """用户可编辑课程内容（产品原则：可编辑；S4 补充 API）。"""
     lesson = await _owned_lesson(db, user, lesson_id)
     data = payload.model_dump(exclude_unset=True)
-    if "title" in data and data["title"]:
+    if data.get("title"):
         lesson.title = data["title"][:200]
     if "objective" in data and data["objective"] is not None:
         lesson.objective = data["objective"][:2000]

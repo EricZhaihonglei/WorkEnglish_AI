@@ -1,8 +1,9 @@
 """项目与文档测试（阶段 2/3）。"""
 from __future__ import annotations
 
-import fitz
 import io
+
+import fitz
 
 
 async def test_project_crud(client, make_user):

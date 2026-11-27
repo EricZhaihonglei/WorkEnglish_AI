@@ -1,7 +1,8 @@
 """异步引擎与会话工厂。测试通过依赖覆盖注入独立引擎。"""
 from __future__ import annotations
 
-from typing import AsyncIterator, Optional
+from collections.abc import AsyncIterator
+from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 
@@ -36,8 +37,8 @@ async def create_all_if_sqlite() -> None:
     """SQLite 快速体验模式：启动时自动建表（PostgreSQL 请使用 Alembic 迁移）。"""
     settings = get_settings()
     if settings.is_sqlite:
-        from app.db.base import Base
         import app.models  # noqa: F401 确保模型已注册
+        from app.db.base import Base
 
         engine = get_engine()
         async with engine.begin() as conn:

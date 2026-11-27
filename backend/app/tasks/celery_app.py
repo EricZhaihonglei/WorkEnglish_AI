@@ -1,8 +1,9 @@
 """Celery 应用。EAGER 模式（CELERY_TASK_ALWAYS_EAGER=true）时不经 Redis，同进程执行。"""
 from __future__ import annotations
 
-from app.core.config import get_settings
 from celery import Celery
+
+from app.core.config import get_settings
 
 _settings = get_settings()
 

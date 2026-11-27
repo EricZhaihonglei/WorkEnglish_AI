@@ -17,7 +17,7 @@ from app.core.errors import AppError, envelope, not_found
 from app.db.base import utcnow
 from app.db.session import get_db
 from app.models import AiJob, Document, DocumentChunk, LearningPlanDocument, Project, User
-from app.schemas.common import ALLOWED_UPLOAD_EXTENSIONS, JobOut, MAX_JOB_RETRIES, parse_pagination
+from app.schemas.common import ALLOWED_UPLOAD_EXTENSIONS, MAX_JOB_RETRIES, JobOut, parse_pagination
 from app.schemas.document import ChunkListOut, ChunkOut, DocumentOut, DocumentStatusOut, PreviewOut
 from app.services.audit import record_audit
 from app.services.job_dispatch import dispatch_job

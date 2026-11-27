@@ -89,7 +89,7 @@ class LessonOut(BaseModel):
     status: str
     content_json: Optional[dict] = None
     source_references: list = []
-    exercises: list["ExerciseOut"] = []
+    exercises: list[ExerciseOut] = []
 
 
 class ExerciseOut(BaseModel):

@@ -2,10 +2,9 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 DOMAINS = ["AI", "Backend", "DevOps", "Cloud Native", "Data", "Product", "Other"]
 LEARNING_GOALS = [

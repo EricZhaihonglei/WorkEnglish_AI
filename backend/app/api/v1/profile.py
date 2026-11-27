@@ -19,7 +19,7 @@ async def _get_profile(db: AsyncSession, user: User) -> UserProfile:
     return profile  # type: ignore[return-value]
 
 
-from sqlalchemy import select  # noqa: E402
+from sqlalchemy import select
 
 
 @router.get("")

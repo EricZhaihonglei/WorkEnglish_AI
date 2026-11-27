@@ -7,8 +7,8 @@ import uuid
 from fastapi import APIRouter, BackgroundTasks, Depends
 from sqlalchemy import delete as sa_delete
 from sqlalchemy import func, select, update
-from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.api.deps import get_current_user
 from app.core.errors import AppError, envelope, not_found

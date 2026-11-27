@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 import logging
 import uuid as uuidlib
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -46,7 +46,7 @@ logger = logging.getLogger(__name__)
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "ai" / "prompts"
 
 
-@lru_cache(maxsize=None)
+@cache
 def _load_prompt(filename: str) -> str:
     return (PROMPT_DIR / filename).read_text(encoding="utf-8")
 
