@@ -24,9 +24,9 @@ export function DocumentsPanel({ project }: { project: Project }) {
   });
 
   const upload = useMutation({
-    mutationFn: async (files: FileList) => {
+    mutationFn: async (files: File[]) => {
       const form = new FormData();
-      Array.from(files).forEach((f) => form.append("files", f));
+      files.forEach((f) => form.append("files", f));
       const { data } = await request<{ duplicates: string[] }>(`/projects/${project.id}/documents`, { method: "POST", form });
       return data;
     },
@@ -60,7 +60,8 @@ export function DocumentsPanel({ project }: { project: Project }) {
         onDrop={(e) => {
           e.preventDefault();
           setDragging(false);
-          if (e.dataTransfer.files.length) upload.mutate(e.dataTransfer.files);
+          const files = Array.from(e.dataTransfer.files);
+          if (files.length) upload.mutate(files);
         }}
       >
         <p className="text-sm text-slate-600">拖拽文件到此处，或</p>
@@ -74,8 +75,9 @@ export function DocumentsPanel({ project }: { project: Project }) {
           accept=".pdf,.docx,.pptx,.txt,.md"
           className="hidden"
           onChange={(e) => {
-            if (e.target.files?.length) upload.mutate(e.target.files);
+            const files = Array.from(e.target.files ?? []);
             e.target.value = "";
+            if (files.length) upload.mutate(files);
           }}
         />
         <p className="mt-3 text-xs text-slate-400">支持 PDF / DOCX / PPTX / TXT / MD，单文件 ≤ 20MB，单次 ≤ 5 个</p>
