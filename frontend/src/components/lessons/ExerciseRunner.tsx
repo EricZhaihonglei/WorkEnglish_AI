@@ -7,7 +7,7 @@ import { Badge, Button, Card, Select, Textarea } from "@/components/ui";
 import { ApiError, request } from "@/lib/api";
 import type { Exercise, RecordItem } from "@/lib/types";
 
-const TYPE_ZH: Record<string, string> = {
+export const TYPE_ZH: Record<string, string> = {
   choice: "选择题",
   fill: "填空题",
   translation_zh2en: "中译英",
@@ -105,7 +105,7 @@ const DIM_ZH: Record<string, string> = {
   technical_vocabulary: "专业词汇",
 };
 
-function ResultView({ record, onRetry }: { record: RecordItem; onRetry: () => void }) {
+export function ResultView({ record, onRetry }: { record: RecordItem; onRetry?: () => void }) {
   const fb = (record.feedback_json || {}) as Feedback;
   const objective = record.response_correct !== null && record.response_correct !== undefined;
   return (
@@ -159,9 +159,11 @@ function ResultView({ record, onRetry }: { record: RecordItem; onRetry: () => vo
         <p className="text-xs text-slate-500">推荐表达：{fb.recommended_phrases.join(" / ")}</p>
       )}
       {fb.next_practice_suggestion && <p className="text-xs text-slate-400">下一步建议：{fb.next_practice_suggestion}</p>}
-      <Button size="sm" variant="ghost" onClick={onRetry}>
-        重新作答
-      </Button>
+      {onRetry && (
+        <Button size="sm" variant="ghost" onClick={onRetry}>
+          重新作答
+        </Button>
+      )}
     </div>
   );
 }

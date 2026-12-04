@@ -39,5 +39,6 @@ Thumbs.db
 # 测试与构建产物
 dist/
 build/
+*.tsbuildinfo
 playwright-report/
 test-results/
