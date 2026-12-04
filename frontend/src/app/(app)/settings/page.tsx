@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useAuth } from "@/components/providers";
@@ -9,8 +10,9 @@ import { ApiError, request } from "@/lib/api";
 import { ENGLISH_LEVELS, LEARNING_GOALS, type Profile } from "@/lib/types";
 
 export default function SettingsPage() {
-  const { profile, setAuth, user } = useAuth();
+  const { profile, setAuth, user, clearAuth } = useAuth();
   const qc = useQueryClient();
+  const router = useRouter();
   const [form, setForm] = useState({
     display_name: profile?.display_name || "",
     job_role: profile?.job_role || "",
@@ -24,6 +26,8 @@ export default function SettingsPage() {
   const [newPassword, setNewPassword] = useState("");
   const [pwMessage, setPwMessage] = useState<string | null>(null);
   const [pwError, setPwError] = useState<string | null>(null);
+  const [showDelete, setShowDelete] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
 
   const save = useMutation({
     mutationFn: async () => {
@@ -47,6 +51,17 @@ export default function SettingsPage() {
       setPwError(null);
     },
     onError: (e) => setPwError(e instanceof ApiError ? e.message : "修改失败"),
+  });
+
+  const deleteAccount = useMutation({
+    mutationFn: async () => {
+      await request("/profile/account", { method: "DELETE", json: { confirmation: deleteConfirm } });
+    },
+    onSuccess: () => {
+      clearAuth();
+      router.replace("/login");
+    },
+    onError: (e) => setError(e instanceof ApiError ? e.message : "删除失败"),
   });
 
   return (
@@ -126,8 +141,24 @@ export default function SettingsPage() {
       <Card className="space-y-2">
         <h2 className="text-sm font-semibold text-slate-700">数据与隐私</h2>
         <p className="text-xs text-slate-400">
-          你可以随时删除单个资料、项目和学习记录。账号级数据导出与删除申请入口将在正式上线前提供（Release 1 已支持文档/项目/记录删除）。
+          你可以随时删除单个资料、项目和学习记录。删除账号将停用账号并吊销全部会话，关联数据由管理员在备份后按运维流程清理。
+          详见<a href="https://github.com/EricZhaihonglei/WorkEnglish_AI/blob/main/docs/PRIVACY_POLICY.md" target="_blank" rel="noreferrer" className="mx-1">隐私政策</a>。
         </p>
+        {!showDelete ? (
+          <Button variant="danger" size="sm" onClick={() => setShowDelete(true)}>删除账号</Button>
+        ) : (
+          <div className="space-y-2 rounded-lg border border-red-200 bg-red-50 p-3">
+            <p className="text-xs text-red-700">此操作不可撤销。请输入 DELETE 确认删除账号：</p>
+            <Input placeholder="输入 DELETE" value={deleteConfirm} onChange={(e) => setDeleteConfirm(e.target.value)} />
+            <div className="flex gap-2">
+              <Button variant="danger" size="sm" loading={deleteAccount.isPending} disabled={deleteConfirm !== "DELETE"} onClick={() => deleteAccount.mutate()}>
+                确认删除
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => { setShowDelete(false); setDeleteConfirm(""); }}>取消</Button>
+            </div>
+            {error && <FieldError message={error} />}
+          </div>
+        )}
       </Card>
     </div>
   );

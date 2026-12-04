@@ -200,6 +200,96 @@ export interface DashboardSummary {
   recent_documents: { id: string; project_id: string; original_filename: string; status: string; created_at: string }[];
 }
 
+// 阶段 7：AI 场景对话
+export interface ConversationMessage {
+  id: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  feedback_json: { hint_zh?: string; correction_zh?: string; should_continue?: boolean } | null;
+  sequence_no: number;
+  created_at: string;
+}
+
+export interface Conversation {
+  id: string;
+  project_id: string | null;
+  scenario: string;
+  ai_role: string;
+  learning_goal: string;
+  english_level: string;
+  status: string;
+  summary_json: Record<string, unknown> | null;
+  started_at: string;
+  created_at: string;
+  ended_at: string | null;
+  message_count: number;
+  messages?: ConversationMessage[];
+}
+
+// 阶段 8：词库与复习
+export interface VocabularyItem {
+  id: string;
+  project_id: string | null;
+  source_lesson_id: string | null;
+  term: string;
+  normalized_term: string;
+  item_type: string;
+  part_of_speech: string | null;
+  definition_zh: string;
+  definition_en: string | null;
+  example_en: string;
+  example_zh: string;
+  collocations_json: string[];
+  source_references: unknown[];
+  mastery_status: string;
+  is_favorite: boolean;
+  created_at: string;
+}
+
+export interface ReviewSchedule {
+  id: string;
+  vocabulary_item_id: string;
+  due_at: string;
+  interval_days: number;
+  repetition_count: number;
+  ease_factor: number;
+  last_rating: string | null;
+  last_reviewed_at: string | null;
+  item?: VocabularyItem;
+}
+
+// 阶段 9：学习报告
+export interface AnalyticsOverview {
+  period_days: number;
+  stats: {
+    plans: number;
+    lessons_completed: number;
+    lessons_total: number;
+    practice_count: number;
+    practice_in_period: number;
+    conversations: number;
+    conversations_completed: number;
+    vocabulary_count: number;
+    vocabulary_mastered: number;
+    vocabulary_favorites: number;
+  };
+  dimensions: Record<string, number | null>;
+  has_data: boolean;
+}
+
+export interface AnalyticsTrends {
+  period_days: number;
+  series: { date: string; count: number }[];
+  has_data: boolean;
+}
+
+export interface AnalyticsProgress {
+  courses: { plan_id: string; title: string; total: number; completed: number }[];
+  vocabulary_mastery: Record<string, number>;
+  reviews_due: boolean;
+  has_data: boolean;
+}
+
 export const ENGLISH_LEVELS = [
   { value: "beginner", label: "Beginner（基础）" },
   { value: "elementary", label: "Elementary（初级）" },
@@ -233,4 +323,36 @@ export const STATUS_ZH: Record<string, string> = {
   active: "进行中",
   archived: "已归档",
   running: "处理中",
+};
+
+export const SCENARIOS = [
+  { value: "project_presentation", label: "项目介绍" },
+  { value: "status_update", label: "项目进度汇报" },
+  { value: "architecture", label: "技术架构说明" },
+  { value: "troubleshooting", label: "故障排查沟通" },
+  { value: "code_review", label: "Code Review 讨论" },
+  { value: "technical_interview", label: "英文技术面试" },
+  { value: "meeting", label: "会议跟进" },
+];
+
+export const AI_ROLES = [
+  { value: "overseas_pm", label: "海外项目经理" },
+  { value: "tech_lead", label: "技术负责人" },
+  { value: "colleague", label: "同事" },
+  { value: "interviewer", label: "面试官" },
+  { value: "client", label: "客户" },
+];
+
+export const MASTERY_ZH: Record<string, string> = {
+  new: "新词",
+  learning: "学习中",
+  reviewing: "复习中",
+  mastered: "已掌握",
+};
+
+export const RATING_ZH: Record<string, string> = {
+  again: "忘记了",
+  hard: "有点难",
+  good: "记得",
+  easy: "很简单",
 };

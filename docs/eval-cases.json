@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "description": "AI 回归评估集：样本来自 sample-data 公开演示项目，不含真实公司机密。",
+  "cases": [
+    {
+      "id": "PA-01",
+      "operation": "project_analysis",
+      "input": {"project_name": "AI Model Deployment and Optimization", "domain": "AI", "documents": ["sample-data/demo-ai-deployment.md"]},
+      "expect": {"project_title_nonempty": true, "technologies_min": 2, "all_evidence_verified": true}
+    },
+    {
+      "id": "PA-02",
+      "operation": "project_analysis",
+      "input": {"project_name": "Ascend NPU Adaptation", "domain": "AI", "documents": ["sample-data/demo-ai-deployment.md"]},
+      "expect": {"summary_en_present": true, "no_unknown_as_fact": true}
+    },
+    {
+      "id": "PA-03",
+      "operation": "project_analysis",
+      "input": {"project_name": "Minimal Project", "domain": "Backend", "documents": []},
+      "expect": {"graceful_empty": true, "no_fabrication": true}
+    },
+    {
+      "id": "CO-01",
+      "operation": "course_outline",
+      "input": {"project_name": "AI Model Deployment", "learning_goal": "project_presentation", "english_level": "intermediate"},
+      "expect": {"lessons_1_to_12": true, "each_lesson_objective_nonempty": true}
+    },
+    {
+      "id": "LG-01",
+      "operation": "lesson_generation",
+      "input": {"lesson_title": "Core Deployment Vocabulary", "focus_terms": ["inference latency", "operator compatibility"]},
+      "expect": {"vocabulary_min": 2, "exercises_min": 2, "evidence_attributed": true}
+    },
+    {
+      "id": "LG-02",
+      "operation": "lesson_generation",
+      "input": {"lesson_title": "Explaining the Architecture", "focus_terms": ["model deployment"]},
+      "expect": {"grammar_notes_present": true, "no_fabricated_numbers": true}
+    },
+    {
+      "id": "LG-03",
+      "operation": "lesson_generation",
+      "input": {"lesson_title": "Presenting Challenges and Results", "focus_terms": []},
+      "expect": {"output_task_present": true, "source_references_valid": true}
+    },
+    {
+      "id": "EV-01",
+      "operation": "answer_evaluation",
+      "input": {"question": "Describe your project in 3 sentences.", "answer": "We deployed a model on Ascend NPU and reduced inference latency by 30%."},
+      "expect": {"five_dimensions_present": true, "scores_0_to_5": true, "fact_check_consistent": true}
+    },
+    {
+      "id": "EV-02",
+      "operation": "answer_evaluation",
+      "input": {"question": "Explain the architecture.", "answer": ""},
+      "expect": {"task_completion_low": true, "graceful_feedback": true}
+    },
+    {
+      "id": "EV-03",
+      "operation": "answer_evaluation",
+      "input": {"question": "What was the result?", "answer": "We achieved 99.9% accuracy on all benchmarks."},
+      "expect": {"unsupported_claim_flagged": true, "no_fabrication_endorsed": true}
+    },
+    {
+      "id": "CV-01",
+      "operation": "conversation_turn",
+      "input": {"scenario": "project_presentation", "ai_role": "overseas_pm", "message": "Our project deploys models on NPU."},
+      "expect": {"reply_en_nonempty": true, "role_consistent": true, "no_fabricated_facts": true}
+    },
+    {
+      "id": "CS-01",
+      "operation": "conversation_summary",
+      "input": {"scenario": "status_update", "utterances": ["We finished the deployment.", "Latency dropped by 30%."]},
+      "expect": {"five_dimensions_present": true, "recommended_phrases_present": true, "next_step_suggestion": true}
+    }
+  ]
+}

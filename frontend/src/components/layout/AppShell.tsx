@@ -10,9 +10,9 @@ const NAV = [
   { href: "/projects", label: "我的项目", planned: false },
   { href: "/courses", label: "英语课程", planned: false },
   { href: "/practice", label: "练习记录", planned: false },
-  { href: "/conversations", label: "AI 场景练习", planned: true },
-  { href: "/vocabulary", label: "我的词库", planned: true },
-  { href: "/reports", label: "学习报告", planned: true },
+  { href: "/conversations", label: "AI 场景练习", planned: false },
+  { href: "/vocabulary", label: "我的词库", planned: false },
+  { href: "/reports", label: "学习报告", planned: false },
   { href: "/settings", label: "个人设置", planned: false },
 ];
 
@@ -44,7 +44,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
-        <div className="border-t border-slate-200 px-4 py-4 text-xs text-slate-400">Release 1 · 阶段 0~6</div>
+        <div className="border-t border-slate-200 px-4 py-4 text-xs text-slate-400">Release 2 · 阶段 0~9</div>
       </aside>
 
       <div className="flex flex-1 flex-col">

@@ -69,3 +69,20 @@ def get_login_limiter() -> LoginRateLimiter:
     if _limiter is None:
         _limiter = LoginRateLimiter()
     return _limiter
+
+
+# ---- 通用业务频率限制（阶段 7：对话消息等）----
+_generic_limits: Dict[str, Deque[float]] = defaultdict(deque)
+
+
+def check_rate_limit(key: str, *, limit: int, window_seconds: int) -> None:
+    """简单进程内固定窗口限流；超限抛 429。用于对话消息等轻量场景。"""
+    from app.core.errors import AppError, ERR_RATE_LIMITED
+
+    now = time.time()
+    q = _generic_limits[key]
+    while q and now - q[0] > window_seconds:
+        q.popleft()
+    if len(q) >= limit:
+        raise AppError(*ERR_RATE_LIMITED)
+    q.append(now)

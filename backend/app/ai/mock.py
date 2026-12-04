@@ -212,4 +212,45 @@ class MockProvider:
                 "next_practice_suggestion": "尝试用同样结构描述另一个项目阶段。",
             }
 
+        if operation == "conversation_turn":
+            message = str(meta.get("message") or "").strip()
+            scenario = str(meta.get("scenario") or "project_presentation")
+            turn = int(meta.get("turn") or 1)
+            max_turns = int(meta.get("max_turns") or 8)
+            questions = {
+                "project_presentation": "Could you walk me through the background of your project and your role in it?",
+                "status_update": "What progress have you made this week, and what is blocking you right now?",
+                "architecture": "Can you explain the architecture of your system and the main trade-offs behind it?",
+                "troubleshooting": "Let's debug this together. What symptom did you observe first?",
+                "code_review": "Walk me through this change. Why did you choose this approach?",
+                "technical_interview": "Tell me about a technical challenge you solved and how you measured the result.",
+                "meeting": "Before we start, could you summarize the agenda from your side?",
+            }
+            reply = questions.get(scenario, "Could you tell me more about your project in English?")
+            if turn > 1:
+                reply = "Thanks for the details. " + reply
+            return {
+                "reply_en": reply,
+                "hint_zh": "（Mock 中文提示）请用英文围绕当前任务作答。",
+                "correction_zh": "（Mock 纠错）表达基本清楚，可补充具体数字。" if message else "",
+                "should_continue": turn < max_turns,
+            }
+
+        if operation == "conversation_summary":
+            turns = int(meta.get("turns") or 1)
+            return {
+                "overall_summary_zh": f"（Mock 总结）本场对话共 {turns} 轮，你完成了主要表达任务。",
+                "dimensions": {
+                    "task_completion": {"score": 4, "status": "assessed", "reason": "完成主要任务"},
+                    "technical_accuracy": {"score": 4, "status": "assessed", "reason": "与项目资料一致"},
+                    "grammar_accuracy": {"score": 3, "status": "assessed", "reason": "少量语法瑕疵"},
+                    "naturalness": {"score": 3, "status": "assessed", "reason": "表达可更自然"},
+                    "technical_vocabulary": {"score": 4, "status": "assessed", "reason": "术语使用正确"},
+                },
+                "critical_errors": [],
+                "optional_improvements": ["尝试用更具体的数字说明结果"],
+                "recommended_phrases": ["as a result", "in terms of"],
+                "next_practice_suggestion": "用相同结构再练习一次项目进度汇报。",
+            }
+
         raise ValueError(f"unknown mock operation: {operation}")

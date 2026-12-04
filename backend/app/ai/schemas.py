@@ -167,3 +167,31 @@ class EvaluationOut(BaseModel):
             if key not in self.dimensions:
                 self.dimensions[key] = DimensionScore(status="not_assessed", score=None)
         return self
+
+
+# ---------- 阶段 7：AI 场景对话 ----------
+class ConversationTurnOut(BaseModel):
+    """单轮对话：AI 回复 + 简短纠错（完整评价在结束时给出）。"""
+
+    reply_en: str = ""
+    hint_zh: str = ""
+    correction_zh: str = ""
+    should_continue: bool = True
+
+
+class ConversationSummaryOut(BaseModel):
+    """会话结束总结：复用五维评价 + 总结与练习建议。"""
+
+    overall_summary_zh: str = ""
+    dimensions: dict[str, DimensionScore] = Field(default_factory=dict)
+    critical_errors: list[str] = []
+    optional_improvements: list[str] = []
+    recommended_phrases: list[str] = []
+    next_practice_suggestion: str = ""
+
+    @model_validator(mode="after")
+    def _fill_dimensions(self) -> ConversationSummaryOut:
+        for key in DIMENSION_KEYS:
+            if key not in self.dimensions:
+                self.dimensions[key] = DimensionScore(status="not_assessed", score=None)
+        return self

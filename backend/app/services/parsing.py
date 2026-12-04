@@ -175,7 +175,22 @@ def extract_text_file(data: bytes, is_markdown: bool) -> Tuple[List[Block], Dict
     return blocks, {"page_count": None}
 
 
+def enforce_parser_limits(data: bytes) -> None:
+    """V1.1 S10：解析前强制内存上限，阻止超大文件进入解析器导致 OOM。"""
+    settings = get_settings()
+    max_bytes = settings.parser_max_memory_mb * 1024 * 1024
+    if len(data) > max_bytes:
+        from app.core.errors import AppError
+
+        raise AppError(
+            "FILE_TOO_LARGE_FOR_PARSER",
+            f"文件内容超过解析器内存上限（{settings.parser_max_memory_mb} MB），请精简资料后重试。",
+            413,
+        )
+
+
 def extract_blocks(data: bytes, kind: str) -> Tuple[List[Block], Dict[str, Any]]:
+    enforce_parser_limits(data)
     if kind == "pdf":
         return extract_pdf(data)
     if kind == "docx":
